@@ -2,9 +2,11 @@
 import Layout from "../../layouts/Layout.astro";
 import { apps } from "../../data/apps.ts";
 import { site } from "../../site";
+import "../../styles/swiss-inner.css";
 
 export function getStaticPaths() {
-  return apps.map((a) => ({ params: { slug: a.slug } }));
+  // Projects marked external live on their own site and have no local /app/<slug>/ page.
+  return apps.filter((a) => !a.external).map((a) => ({ params: { slug: a.slug } }));
 }
 
 const { slug } = Astro.params;
@@ -54,438 +56,173 @@ const jsonld = [
   ogImageAlt={`${app.name} by Dunite Labs`}
   jsonld={jsonld}
 >
-  <div class="page" style={`--accent:${app.accent}; --app-bg:${app.bg}; --app-color:${app.color}`}>
-    <div class="grain" aria-hidden="true"></div>
+  <div class="swp" style={`--accent:${app.accent}; --app-bg:${app.bg}; --app-color:${app.color}`}>
+    <!-- NAV -->
+    <nav class="swp-nav">
+      <div class="swp-nav-in">
+        <a class="swp-brand" href="/">
+          <span class="swp-logo"><img src="/dunitelabs_logo.svg" alt="" width="20" height="20" /></span>
+          Dunite Labs<i class="d"></i>
+        </a>
+        <span class="swp-meta">{app.platform} • {app.type} • 2025—NOW</span>
+        <button class="swp-theme" type="button" onclick="window.toggleTheme()" aria-label="Toggle theme" title="Light / Dark"><span id="theme-toggle-icon">☀</span></button>
+      </div>
+    </nav>
 
-    <!-- top bar tiny -->
-    <div class="topbar">
-      <a href="/" class="back"><img src="/dunitelabs_logo.svg" alt="Dunite Labs" width="22" height="22" /> DUNITE LABS</a>
-      <span class="top-mono">{app.platform} • {app.type} • 2025—NOW</span>
-      <button id="theme-toggle" type="button" onclick="window.toggleTheme()" aria-label="Toggle theme" title="Light / Dark" style="width:36px; height:36px; border-radius:50%; border:2px solid var(--line); background:var(--card); color:var(--ink); box-shadow:3px 3px 0 var(--line); cursor:pointer; display:grid; place-items:center; font-size:16px; flex-shrink:0;"><span id="theme-toggle-icon">☾</span></button>
-    </div>
-
-    <!-- BIG BRANDING HERO -->
-    <header class="app-hero">
-      <div class="hero-inner">
-        <div class="big-icon-wrap">
-          <div class="big-icon">
-            {app.icon.startsWith("/") ? (
-              <img class="glyph-img" src={app.iconLarge} alt={`${app.name} logo`} width="84" height="84" />
-            ) : (
-              <span class="glyph">{app.icon}</span>
-            )}
-            <span class="icon-ring" aria-hidden="true"></span>
-          </div>
-          <div class="badge">{app.platform}</div>
-        </div>
-
-        <h1 class="app-name">{app.name.split(" ").map(w => w.toUpperCase()).join(" ")}</h1>
-        <p class="app-tagline">“{app.tagline}”</p>
-        <p class="app-desc">{app.description}</p>
-
-        <div class="cta-row">
-          {app.links.map((l) =>
-            l.kind === "playstore" || l.kind === "windows" ? (
-              <a class="cta badge-cta" href={l.href} target="_blank" rel="noopener" aria-label={l.kind === "playstore" ? "Get it on Google Play" : "Download from the Microsoft Store"}>
-                <img
-                  class="store-badge"
-                  src={l.kind === "playstore" ? "/badges/google-play.png" : "/badges/microsoft-store.svg"}
-                  alt={l.kind === "playstore" ? "Get it on Google Play" : "Download from the Microsoft Store"}
-                  width={l.kind === "playstore" ? "564" : "161"}
-                  height={l.kind === "playstore" ? "168" : "44"}
-                  decoding="async"
-                />
-              </a>
-            ) : (
-              <a class="cta" href={l.href} target="_blank" rel="noopener">
-                <span class="cta-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20ZM2 12h20M12 2a15 15 0 0 1 4 10a15 15 0 0 1-4 10A15 15 0 0 1 8 12A15 15 0 0 1 12 2Z"/></svg>
-                </span>
-                <span class="cta-label">
-                  <span class="cta-kicker">OPEN</span>
-                  <span class="cta-title">{l.label}</span>
-                </span>
-                <span class="cta-arrow">↗</span>
-              </a>
-            )
+    <!-- HERO -->
+    <header class="swp-hero">
+      <div class="swp-wrap swp-hero-grid">
+        <div class="swp-hero-icon">
+          {app.icon.startsWith("/") ? (
+            <img src={app.iconLarge} alt={`${app.name} logo`} width="180" height="180" />
+          ) : (
+            <span style="font-size:72px; font-weight:900; color:var(--app-bg)">{app.icon}</span>
           )}
         </div>
 
-        <div class="stats">
-          {app.stats.map(s => (
-            <div class="stat">
-              <div class="stat-val">{s.value}</div>
-              <div class="stat-label">{s.label}</div>
-            </div>
-          ))}
-        </div>
+        <div>
+          <span class="swp-hero-eyebrow">{app.platform} • {app.type}</span>
+          <h1 class="swp-hero-name">{app.name}</h1>
+          <p class="swp-hero-tag">“{app.tagline}”</p>
+          <p class="swp-hero-desc">{app.description}</p>
 
-        <div class="legal-links">
+          <div class="swp-hero-cta">
+            {app.links.map((l) =>
+              l.kind === "playstore" || l.kind === "windows" ? (
+                <a class="swp-badge-cta" href={l.href} target="_blank" rel="noopener" aria-label={l.kind === "playstore" ? "Get it on Google Play" : "Download from the Microsoft Store"}>
+                  <img
+                    class="swp-store-badge"
+                    src={l.kind === "playstore" ? "/badges/google-play.png" : "/badges/microsoft-store.svg"}
+                    alt={l.kind === "playstore" ? "Get it on Google Play" : "Download from the Microsoft Store"}
+                    width={l.kind === "playstore" ? "564" : "161"}
+                    height={l.kind === "playstore" ? "168" : "44"}
+                    decoding="async"
+                  />
+                </a>
+              ) : (
+                <a class="swp-btn swp-btn-ghost" href={l.href} target="_blank" rel="noopener">
+                  {l.label} <span aria-hidden="true">↗</span>
+                </a>
+              )
+            )}
+          </div>
+
+          <div class="swp-hero-stats">
+            {app.stats.map((s) => (
+              <div class="swp-hero-stat">
+                <div class="v">{s.value}</div>
+                <div class="k">{s.label}</div>
+              </div>
+            ))}
+          </div>
+
           {app.hasLegal && (
-            <>
+            <div class="swp-hero-legal">
               <a href={`/app/${app.slug}/privacy/`}>Privacy Policy</a>
               <a href={`/app/${app.slug}/delete-data/`}>Delete Data</a>
-            </>
+            </div>
           )}
         </div>
       </div>
-
-      <!-- huge ghost text -->
-      <div class="ghost" aria-hidden="true">{app.short}</div>
+      <div class="swp-ghost" aria-hidden="true">{app.short}</div>
     </header>
 
-    <!-- FEATURE SHOWCASE -->
-    <section class="features" id="features">
-      <div class="feat-head">
-        <div class="feat-head-left">
-          <span class="kicker">FEATURES — {String(app.highlights.length).padStart(2, "0")}</span>
-          <h2>Everything <em>{app.name}</em> does, up&nbsp;close.</h2>
-          <p>A screen-by-screen look at what ships inside the app — scroll to explore.</p>
+    <!-- FEATURES -->
+    <section class="swp-features" id="features">
+      <div class="swp-wrap">
+        <div class="swp-feat-head">
+          <div>
+            <span class="swp-kicker">Features — {String(app.highlights.length).padStart(2, "0")}</span>
+            <h2 class="swp-h2">Everything <span class="out">{app.name}</span> does, up close<span class="r">.</span></h2>
+            <p>A screen-by-screen look at what ships inside the app — scroll to explore.</p>
+          </div>
+          <div class="swp-feat-meta">
+            <span class="swp-pill swp-pill-accent">{app.name}</span>
+            <span class="swp-pill">{app.type}</span>
+          </div>
         </div>
-        <div class="feat-head-meta">
-          <span class="pill accent">{app.name}</span>
-          <span class="pill">{app.type}</span>
-        </div>
-      </div>
 
-      <div class="feat-rows">
-        {app.highlights.map((h, i) => (
-          <article class="frow" data-feature>
-            <div class="frow-media">
-              <div class="fmedia-panel" aria-hidden="true"></div>
-              <span class="fmedia-count" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-              <a class="fmedia-open" href={h.image} target="_blank" rel="noopener" aria-label={`Open the ${h.title} screen full size`}>
-                <img class="fmedia-img" src={h.image} alt={`${app.name} — ${h.title}`} loading="lazy" decoding="async" data-tilt />
-              </a>
-            </div>
-            <div class="frow-copy">
-              <span class="frow-num">FEATURE {String(i + 1).padStart(2, "0")}</span>
-              <h3 class="frow-title">{h.title}</h3>
-              <p class="frow-body">{h.body}</p>
-              {h.points?.length ? (
-                <ul class="frow-points">
-                  {h.points.map((p) => <li><span class="tick" aria-hidden="true">✓</span>{p}</li>)}
-                </ul>
-              ) : null}
-            </div>
-          </article>
-        ))}
+        <div class="swp-feat-rows">
+          {app.highlights.map((h, i) => (
+            <article class="swp-frow" data-feature>
+              <div class="swp-frow-media">
+                <div class="swp-fpanel" aria-hidden="true"></div>
+                <span class="swp-fmedia-count" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <a class="swp-fmedia-open" href={h.image} target="_blank" rel="noopener" aria-label={`Open the ${h.title} screen full size`}>
+                  <img class="swp-fmedia-img" src={h.image} alt={`${app.name} — ${h.title}`} loading="lazy" decoding="async" data-tilt />
+                </a>
+              </div>
+              <div class="swp-frow-copy">
+                <span class="swp-frow-num">FEATURE {String(i + 1).padStart(2, "0")}</span>
+                <h3 class="swp-frow-title">{h.title}</h3>
+                <p class="swp-frow-body">{h.body}</p>
+                {h.points?.length ? (
+                  <ul class="swp-points">
+                    {h.points.map((p) => <li><span class="swp-tick" aria-hidden="true">✓</span>{p}</li>)}
+                  </ul>
+                ) : null}
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
 
     <noscript><style>[data-feature]{opacity:1!important;transform:none!important}</style></noscript>
 
-    <!-- next project strip -->
-    <nav class="next">
-      <div class="next-head">
-        <span class="next-kicker">KEEP EXPLORING</span>
-        <span class="next-count">{apps.length - 1} MORE PROJECTS</span>
-      </div>
-      <div class="next-grid">
-        {apps.filter(a=>a.slug!==app.slug).map(a=>(
-          <a class="next-card" href={`/app/${a.slug}/`} style={`--accent:${a.accent}; --card-bg:${a.bg}`}>
-            <div class="next-icon-wrap" style={`background:${a.bg}`}>
-              {a.icon.startsWith("/") ? <img class="next-img" src={a.iconSmall} alt={`${a.name} logo`} width="48" height="48" loading="lazy" decoding="async" /> : <span class="next-glyph">{a.icon}</span>}
-            </div>
-            <div class="next-main">
-              <span class="next-pill">{a.platform}</span>
-              <span class="next-name">{a.name}</span>
-              <span class="next-tag">{a.tagline}</span>
-            </div>
-            <div class="next-cta"><span class="next-cta-label">Explore</span><span class="next-arrow">→</span></div>
-            <div class="next-bar"></div>
-          </a>
-        ))}
+    <!-- NEXT -->
+    <nav class="swp-next">
+      <div class="swp-wrap">
+        <div class="swp-next-head">
+          <span class="swp-kicker">Keep exploring</span>
+          <span class="swp-kicker">{apps.length - 1} more projects</span>
+        </div>
+        <div class="swp-next-grid">
+          {apps.filter((a) => a.slug !== app.slug).map((a) => (
+            <a class="swp-next-card" href={a.href ?? `/app/${a.slug}/`} {...(a.external ? { target: "_blank", rel: "noopener" } : {})} style={`--accent:${a.accent}`}>
+              <span class="swp-next-icon">
+                {a.icon.startsWith("/") ? <img src={a.iconSmall} alt={`${a.name} logo`} width="46" height="46" loading="lazy" decoding="async" /> : <span style="font-size:26px; font-weight:900; color:#fff">{a.icon}</span>}
+              </span>
+              <span class="swp-next-main">
+                <span class="swp-next-pill">{a.platform}</span>
+                <span class="swp-next-name">{a.name}</span>
+                <span class="swp-next-tag">{a.tagline}</span>
+              </span>
+              <span class="swp-next-arrow" aria-hidden="true">→</span>
+            </a>
+          ))}
+        </div>
       </div>
     </nav>
 
-    <div class="back-bottom">
-      <a href="/" class="back-bottom-link"><span>←</span> Back to Dunite Labs</a>
+    <div class="swp-wrap swp-back-row">
+      <a class="swp-btn swp-btn-fill" href="/"><span aria-hidden="true">←</span> Back to Dunite Labs</a>
     </div>
 
-    <footer class="mini-foot">
-      <span>© {new Date().getFullYear()} Dunite Labs — {app.name}</span>
-      <div class="mini-social">
-        <a href={site.social.github} target="_blank" rel="noopener" aria-label="GitHub">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-        </a>
-        <a href={site.social.x} target="_blank" rel="noopener" aria-label="X">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-        </a>
-        <a href={site.social.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        </a>
-        <a href={site.social.youtube} target="_blank" rel="noopener" aria-label="YouTube">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-        </a>
-        <a href={site.social.instagram} target="_blank" rel="noopener" aria-label="Instagram">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-        </a>
+    <!-- FOOTER -->
+    <footer class="swp-foot">
+      <div class="swp-wrap swp-foot-in">
+        <span>© {new Date().getFullYear()} Dunite Labs — {app.name} · <a href="mailto:support@dunitelabs.com" style="text-transform:none; letter-spacing:0.02em">support@dunitelabs.com</a></span>
+        <div class="swp-social">
+          <a href={site.social.github} target="_blank" rel="noopener" aria-label="GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+          <a href={site.social.x} target="_blank" rel="noopener" aria-label="X">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href={site.social.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a href={site.social.youtube} target="_blank" rel="noopener" aria-label="YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href={site.social.instagram} target="_blank" rel="noopener" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+        </div>
       </div>
     </footer>
   </div>
-
-<style>
-  .page{
-    position:relative; overflow:clip; min-height:100dvh;
-    background:
-      radial-gradient(ellipse 900px 400px at 50% -8%, var(--accent) 0%, transparent 55%),
-      linear-gradient(#0e0e0e0a 1px, transparent 1px),
-      linear-gradient(90deg, #0e0e0e0a 1px, transparent 1px);
-    background-size: auto, 34px 34px, 34px 34px;
-    background-color:#F7F3EE;
-  }
-  .grain{ position:fixed; inset:0; pointer-events:none; opacity:0.04; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"); }
-
-  .topbar{
-    max-width:var(--page-w); margin:0 auto; padding:14px 22px;
-    display:flex; justify-content:space-between; gap:12px; align-items:center;
-    font-family:"JetBrains Mono", monospace; font-size:11px; letter-spacing:0.12em;
-  }
-  .back{ border:1.5px solid var(--line); background:#0E0E0E; color:#fff; padding:6px 12px; font-weight:700; box-shadow:3px 3px 0 var(--line); display:flex; align-items:center; gap:8px }
-  .back img{ width:22px; height:22px; object-fit:contain; display:block }
-  .top-mono{ opacity:0.6; text-align:right }
-
-  .app-hero{
-    position:relative; overflow:hidden;
-    background:var(--app-bg); color:#fff;
-    border-top:4px solid var(--line); border-bottom:4px solid var(--line);
-    padding:36px 22px 30px;
-  }
-  .hero-inner{ max-width:980px; margin:0 auto; text-align:center; position:relative; z-index:2 }
-  .big-icon-wrap{ display:inline-grid; place-items:center; gap:10px }
-  .big-icon{
-    position:relative;
-    width:132px; height:132px; border-radius:30px;
-    background:#fff; color:var(--app-bg);
-    border:3px solid #fff; display:grid; place-items:center;
-    box-shadow:0 20px 50px rgba(0,0,0,0.35); transform:rotate(-1deg);
-  }
-  .glyph{ font-size:64px; font-weight:800; line-height:1; color:var(--app-bg) }
-  .glyph-img{ width:84px; height:84px; object-fit:contain; border-radius:18px; display:block; }
-  .next-img{ width:28px; height:28px; object-fit:contain; border-radius:6px; display:block; }
-  .icon-ring{ position:absolute; inset:-10px; border:1.5px dashed #ffffff55; border-radius:38px; transform:rotate(6deg) }
-  .badge{
-    font-family:"JetBrains Mono", monospace; font-size:10px; letter-spacing:0.14em;
-    background:var(--accent); color:var(--app-bg); border:1.5px solid var(--accent);
-    padding:5px 10px; font-weight:700;
-  }
-  .app-name{
-    margin:18px 0 0; font-family:"Bricolage Grotesque", sans-serif;
-    font-size:clamp(38px, 7vw, 84px); line-height:0.88; letter-spacing:-0.06em; font-weight:800;
-  }
-  .app-tagline{
-    margin:14px 0 0; font-family:"Instrument Serif", serif; font-size:clamp(18px, 2.4vw, 28px);
-    font-style:italic; color:var(--accent); line-height:1.1;
-  }
-  .app-desc{
-    margin:14px auto 0; max-width:640px; font-size:15px; line-height:1.6; opacity:0.85;
-  }
-  .cta-row{
-    display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:24px;
-  }
-  .cta{
-    display:flex; align-items:center; gap:12px;
-    background:var(--accent); color:var(--app-bg);
-    border:2px solid var(--accent); padding:12px 16px;
-    box-shadow:4px 4px 0 rgba(0,0,0,0.35);
-    transition:transform 120ms, box-shadow 120ms;
-  }
-  .cta:hover{ transform:translate(-1px,-1px); box-shadow:6px 6px 0 rgba(0,0,0,0.35) }
-  .cta.ghost{ background:transparent; color:#fff; border-color:#ffffff55 }
-  .cta-icon{ width:36px; height:36px; display:grid; place-items:center; border:1.5px solid currentColor; border-radius:10px; background:rgba(0,0,0,0.12) }
-  .cta-label{ display:flex; flex-direction:column; text-align:left; line-height:1 }
-  .cta-kicker{ font-family:"JetBrains Mono", monospace; font-size:9px; letter-spacing:0.14em; opacity:0.7; white-space:nowrap }
-  .cta-title{ font-family:"Space Grotesk", sans-serif; font-weight:700; font-size:14px; letter-spacing:-0.02em; white-space:nowrap }
-  .cta-arrow{ font-size:18px; margin-left:4px }
-  .cta.badge-cta{ background:transparent; border:none; padding:0; box-shadow:none }
-  .cta.badge-cta:hover{ transform:translateY(-2px); box-shadow:none }
-  .store-badge{ height:60px; width:auto; display:block }
-  .stats{
-    margin-top:26px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;
-  }
-  .stat{
-    min-width:110px; background:#ffffff10; border:1.5px solid #ffffff18; padding:14px 16px; backdrop-filter:blur(6px);
-  }
-  .stat-val{ font-family:"Bricolage Grotesque", sans-serif; font-size:22px; font-weight:800; color:var(--accent); line-height:1 }
-  .stat-label{ font-family:"JetBrains Mono", monospace; font-size:10px; letter-spacing:0.12em; opacity:0.7; margin-top:4px; text-transform:uppercase }
-  .legal-links{ margin-top:18px; display:flex; gap:8px; align-items:center; justify-content:center; flex-wrap:wrap; font-family:"JetBrains Mono", monospace; font-size:11px; }
-  .legal-links a{ color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
-  .legal-links span{ opacity:0.5 }
-
-  .ghost{
-    position:absolute; bottom:-12px; left:50%; transform:translateX(-50%);
-    font-family:"Bricolage Grotesque", sans-serif; font-size:clamp(80px, 20vw, 220px);
-    font-weight:800; letter-spacing:-0.07em; line-height:1;
-    color:transparent; -webkit-text-stroke:1px #ffffff0e; white-space:nowrap; pointer-events:none;
-  }
-
-  /* FEATURE SHOWCASE */
-  .features{ max-width:var(--page-w); margin:0 auto; padding:34px 22px 0 }
-  .kicker{ font-family:"JetBrains Mono", monospace; font-size:11px; letter-spacing:0.14em; border:1.5px solid var(--line); background:var(--card); padding:6px 10px; }
-  .feat-head{ display:grid; grid-template-columns:1fr auto; gap:18px; align-items:end; border-bottom:1.5px solid var(--line); padding-bottom:18px }
-  .feat-head h2{ margin:12px 0 0; font-family:"Bricolage Grotesque", sans-serif; font-size:clamp(22px, 3vw, 38px); line-height:0.92; letter-spacing:-0.04em }
-  .feat-head h2 em{ font-family:"Instrument Serif", serif; font-weight:400; font-style:italic }
-  .feat-head p{ margin:8px 0 0; max-width:560px; color:var(--body); font-size:14px; line-height:1.5 }
-  .feat-head-meta{ display:flex; gap:8px; align-items:start; flex-wrap:wrap }
-  .pill{ font-family:"JetBrains Mono", monospace; font-size:10px; letter-spacing:0.1em; border:1.5px solid var(--line); padding:6px 10px; background:var(--card); }
-  .pill.accent{ background:var(--accent) }
-  @media(max-width:800px){ .feat-head{ grid-template-columns:1fr; align-items:start } }
-
-  .feat-rows{ display:flex; flex-direction:column; gap:24px; margin-top:24px }
-  .frow{
-    position:relative; overflow:hidden;
-    display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:center;
-    background:var(--card); border:2px solid var(--line); box-shadow:8px 8px 0 var(--line);
-    padding:28px clamp(20px, 4vw, 46px);
-    opacity:0; transform:translateY(30px);
-    transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease;
-  }
-  .frow.is-in{ opacity:1; transform:none }
-  .frow:hover{ box-shadow:12px 12px 0 var(--line) }
-  .frow:nth-child(even) .frow-media{ order:2 }
-
-  .frow-media{ position:relative; display:grid; place-items:center; min-height:460px; perspective:1100px }
-  .fmedia-panel{
-    position:absolute; width:min(64%, 320px); aspect-ratio:1 / 1;
-    background:var(--accent); border:2px solid var(--line); box-shadow:12px 12px 0 var(--line);
-    transform:rotate(-3deg); transition:transform .55s cubic-bezier(.2,.7,.2,1);
-  }
-  .frow:nth-child(even) .fmedia-panel{ transform:rotate(3deg) }
-  .frow:hover .fmedia-panel{ transform:rotate(-6deg) scale(1.04) }
-  .frow:nth-child(even):hover .fmedia-panel{ transform:rotate(6deg) scale(1.04) }
-  .fmedia-open{ position:relative; z-index:2; display:block; line-height:0 }
-  .fmedia-img{
-    height:clamp(320px, 42vw, 480px); width:auto; display:block;
-    filter:drop-shadow(0 26px 46px rgba(0,0,0,0.32));
-    transition:transform .35s cubic-bezier(.2,.7,.2,1);
-    transform-style:preserve-3d; will-change:transform;
-  }
-  .fmedia-count{
-    position:absolute; top:-10px; left:0; z-index:3; pointer-events:none;
-    font-family:"Bricolage Grotesque", sans-serif; font-weight:800; font-size:clamp(44px, 7vw, 96px); line-height:1;
-    color:transparent; -webkit-text-stroke:1.5px var(--line); opacity:.16;
-  }
-
-  .frow-copy{ display:flex; flex-direction:column; align-items:flex-start; gap:12px }
-  .frow-num{ font-family:"JetBrains Mono", monospace; font-size:11px; letter-spacing:0.16em; background:var(--ink); color:var(--bg); padding:5px 9px; }
-  .frow-title{ margin:2px 0 0; font-family:"Bricolage Grotesque", sans-serif; font-size:clamp(24px, 3vw, 40px); line-height:0.98; letter-spacing:-0.04em }
-  .frow-body{ margin:0; font-size:15px; line-height:1.65; color:var(--body); max-width:46ch }
-  .frow-points{ list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px }
-  .frow-points li{ display:flex; align-items:center; gap:8px; font-family:"JetBrains Mono", monospace; font-size:11px; border:1.5px solid var(--line); background:var(--card-2); padding:7px 11px }
-  .frow-points .tick{ width:16px; height:16px; display:grid; place-items:center; background:var(--accent); border:1.5px solid var(--line); border-radius:50%; font-size:9px; font-weight:700; flex-shrink:0 }
-
-  @media(max-width:900px){
-    .frow{ grid-template-columns:1fr; gap:16px; padding:20px; box-shadow:5px 5px 0 var(--line) }
-    .frow:nth-child(even) .frow-media{ order:0 }
-    .frow-media{ min-height:0 }
-    .fmedia-img{ height:auto; width:min(84%, 320px) }
-    .fmedia-panel{ width:min(56%, 230px) }
-  }
-
-  .next{ max-width:var(--page-w); margin:28px auto 0; padding:0 22px }
-  .next-head{ display:flex; justify-content:space-between; align-items:center; gap:12px; border-bottom:1.5px solid var(--line); padding-bottom:10px; margin-bottom:14px }
-  .next-kicker{ font-family:"JetBrains Mono", monospace; font-size:11px; letter-spacing:0.14em; background:var(--card); border:1.5px solid var(--line); padding:6px 10px; }
-  .next-count{ font-family:"JetBrains Mono", monospace; font-size:10px; letter-spacing:0.1em; opacity:0.6 }
-  .next-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-  @media(max-width:700px){ .next-grid{ grid-template-columns:1fr } }
-  .next-card{
-    position:relative; overflow:hidden;
-    display:grid; grid-template-columns:68px 1fr auto; gap:14px; align-items:center;
-    background:var(--card); border:2px solid var(--line); padding:16px 16px 18px; box-shadow:6px 6px 0 var(--line);
-    transition:transform 150ms, box-shadow 150ms;
-  }
-  .next-card:hover{ transform:translate(-2px,-2px); box-shadow:8px 8px 0 var(--line); }
-  .next-icon-wrap{ width:68px; height:68px; border:2px solid var(--line); border-radius:16px; display:grid; place-items:center; overflow:hidden; flex-shrink:0; }
-  .next-img{ width:48px; height:48px; object-fit:contain; display:block; }
-  .next-glyph{ font-size:28px; font-weight:800; color:#fff; }
-  .next-main{ display:flex; flex-direction:column; gap:3px; min-width:0; }
-  .next-pill{ font-family:"JetBrains Mono", monospace; font-size:9px; letter-spacing:0.1em; background:var(--accent); border:1px solid var(--line); padding:3px 6px; width:fit-content; }
-  .next-name{ font-family:"Bricolage Grotesque", sans-serif; font-weight:800; font-size:18px; letter-spacing:-0.03em; line-height:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .next-tag{ font-family:"Instrument Serif", serif; font-size:13px; opacity:0.6; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .next-cta{ display:flex; align-items:center; gap:8px; flex-shrink:0; }
-  .next-cta-label{ font-family:"JetBrains Mono", monospace; font-size:11px; letter-spacing:0.1em; border-bottom:2px solid var(--line); padding-bottom:2px; }
-  .next-arrow{ width:36px; height:36px; display:grid; place-items:center; border:2px solid var(--line); background:var(--accent); border-radius:50%; font-weight:700; }
-  .next-bar{ position:absolute; left:0; right:0; bottom:0; height:5px; background:var(--accent); border-top:1.5px solid var(--line); }
-
-  .back-bottom{ max-width:var(--page-w); margin:28px auto 0; padding:0 22px; display:flex; justify-content:center; }
-  .back-bottom-link{
-    display:inline-flex; align-items:center; gap:8px;
-    background:var(--ink); color:var(--bg); border:2px solid var(--ink); padding:12px 18px;
-    font-family:"JetBrains Mono", monospace; font-size:12px; letter-spacing:0.1em; font-weight:700;
-    box-shadow:4px 4px 0 var(--line); transition:transform 120ms, box-shadow 120ms;
-  }
-  .back-bottom-link:hover{ transform:translate(-1px,-1px); box-shadow:6px 6px 0 var(--line); }
-  .back-bottom-link span{ font-size:14px; }
-
-  .mini-foot{
-    max-width:var(--page-w); margin:24px auto 0; padding:14px 22px 22px;
-    display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
-    font-family:"JetBrains Mono", monospace; font-size:11px; letter-spacing:0.08em; opacity:0.7;
-    border-top:1.5px solid var(--line);
-  }
-  .mini-social{ display:flex; gap:14px; align-items:center; }
-  .mini-social a{ color:inherit; transition:opacity 150ms; }
-  .mini-social a:hover{ opacity:0.5; }
-
-  /* === MOBILE OPTIMIZATIONS === */
-  @media(max-width:768px){
-    .topbar{ padding:10px 14px; flex-wrap:wrap; gap:8px; }
-    .back{ padding:5px 9px; font-size:11px; box-shadow:2px 2px 0 var(--line); order:1; }
-    #theme-toggle{ order:2; margin-left:auto; }
-    .top-mono{ font-size:9px; width:100%; text-align:left; opacity:0.5; order:3; }
-    .app-hero{ padding:24px 14px 20px; }
-    .big-icon{ width:96px; height:96px; border-radius:22px; }
-    .glyph-img{ width:64px; height:64px; border-radius:14px; }
-    .icon-ring{ inset:-7px; border-radius:28px; }
-    .app-name{ font-size:clamp(28px, 9vw, 40px); margin-top:12px; }
-    .app-tagline{ font-size:clamp(16px, 4.5vw, 20px); margin-top:10px; padding:0 4px; }
-    .app-desc{ font-size:14px; margin-top:10px; padding:0 4px; }
-    .cta{ padding:10px 12px; gap:10px; width:100%; justify-content:center; max-width:320px; }
-    .cta.badge-cta{ width:auto; max-width:none; }
-    .store-badge{ height:52px; }
-    .cta-row{ gap:10px; margin-top:18px; }
-    .stats{ gap:8px; margin-top:18px; }
-    .stat{ min-width:0; flex:1; padding:10px 8px; text-align:center; }
-    .stat-val{ font-size:16px; }
-    .stat-label{ font-size:8px; }
-    .legal-links{ font-size:clamp(9px, 2.6vw, 11px); margin:16px auto 0; gap:6px; justify-content:center; align-items:center; flex-wrap:nowrap; white-space:nowrap; width:fit-content; max-width:calc(100% - 8px); overflow:visible; box-sizing:border-box; }
-    .legal-links a{ white-space:nowrap; padding:6px 4px; display:inline-flex; align-items:center; min-height:28px; flex-shrink:0; }
-    .legal-links span{ flex-shrink:0; opacity:0.6; }
-    .ghost{ font-size:clamp(48px, 18vw, 88px); bottom:-6px; }
-    .features{ padding:22px 14px 0; }
-    .feat-head{ gap:12px; padding-bottom:14px; }
-    .feat-head h2{ font-size:clamp(18px, 6vw, 24px); }
-    .kicker{ font-size:10px; padding:5px 8px; }
-    .feat-rows{ gap:16px; margin-top:16px; }
-    .frow-title{ font-size:clamp(20px, 6vw, 26px); }
-    .frow-body{ font-size:14px; }
-    .next{ padding:0 14px; margin-top:20px; }
-    .next-card{ grid-template-columns:48px 1fr 36px; gap:10px; padding:12px; box-shadow:4px 4px 0 var(--line); }
-    .next-icon-wrap{ width:48px; height:48px; border-radius:12px; }
-    .next-img{ width:34px; height:34px; }
-    .next-name{ font-size:15px; }
-    .next-tag{ font-size:11px; white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-    .next-cta-label{ display:none; }
-    .next-arrow{ width:28px; height:28px; font-size:12px; }
-    .mini-foot{ padding:12px 14px 14px; flex-direction:column; align-items:center; text-align:center; gap:8px; }
-  }
-  @media(max-width:480px){
-    .frow{ padding:16px; }
-    .fmedia-img{ width:min(88%, 300px); }
-    .cta{ max-width:100%; }
-  }
-  @media(max-width:375px){
-    .app-name{ font-size:clamp(24px, 8.5vw, 32px); }
-    .stat-val{ font-size:15px; }
-  }
-  @media (prefers-reduced-motion: reduce){
-    .frow{ opacity:1; transform:none; transition:none }
-    .fmedia-img{ transition:none }
-    .frow:hover .fmedia-panel, .frow:nth-child(even):hover .fmedia-panel{ transform:none }
-    .frow:nth-child(even) .fmedia-panel{ transform:rotate(3deg) }
-  }
-</style>
 
 <script>
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -511,7 +248,7 @@ const jsonld = [
   // Subtle pointer-tracking tilt on the feature screenshots (hover devices only)
   if (!prefersReduced && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     document.querySelectorAll("[data-tilt]").forEach((img) => {
-      const stage = img.closest(".frow-media");
+      const stage = img.closest(".swp-frow-media");
       if (!stage) return;
       const max = 7;
       stage.addEventListener("pointermove", (event) => {

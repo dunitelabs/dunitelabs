@@ -6,7 +6,9 @@
 
 - Website: https://dunitelabs.com
 - About: https://dunitelabs.com/about/
-- Contact: dunitelabs.support@gmail.com
+- Contact: hello@dunitelabs.com
+- Support: support@dunitelabs.com
+- Privacy: privacy@dunitelabs.com
 - GitHub: https://github.com/dunitelabs
 
 ## Apps

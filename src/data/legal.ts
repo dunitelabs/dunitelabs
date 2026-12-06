@@ -1,10 +1,13 @@
+import { site } from "../site";
+
 /**
  * The address printed on every public legal page.
  *
  * One constant, because Play and both policies have to agree — a user who cannot reach
- * support is a `Data safety` failure. Change it here and every page follows.
+ * support is a `Data safety` failure. It resolves to the single privacy address in
+ * `src/site.ts`, so every legal page and the Organization schema stay in step.
  */
-export const contactEmail = "dunitelabs.support@gmail.com";
+export const contactEmail = site.privacyEmail;
 
 export type LegalSection = {
   heading: string;

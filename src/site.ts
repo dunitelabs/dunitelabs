@@ -7,7 +7,12 @@ export const site = {
   tagline: "We build useful things.",
   description:
     "Dunite Labs is an independent app studio from India. We build Guava Music and Speedmaths Pro — offline-first, ad-free apps and tools that solve real problems.",
-  email: "dunitelabs.support@gmail.com",
+  /** Public front door — website, press, partnerships, general enquiries. */
+  email: "hello@dunitelabs.com",
+  /** Product support for every app and tool. */
+  supportEmail: "support@dunitelabs.com",
+  /** Privacy, legal and data-deletion requests. */
+  privacyEmail: "privacy@dunitelabs.com",
   foundingDate: "2025",
   social: {
     github: "https://github.com/dunitelabs",
