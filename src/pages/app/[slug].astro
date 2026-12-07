@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
 import { apps } from "../../data/apps.ts";
 import { site } from "../../site";
 import "../../styles/swiss-inner.css";
@@ -58,16 +59,7 @@ const jsonld = [
 >
   <div class="swp" style={`--accent:${app.accent}; --app-bg:${app.bg}; --app-color:${app.color}`}>
     <!-- NAV -->
-    <nav class="swp-nav">
-      <div class="swp-nav-in">
-        <a class="swp-brand" href="/">
-          <span class="swp-logo"><img src="/dunitelabs_logo.svg" alt="" width="20" height="20" /></span>
-          Dunite Labs<i class="d"></i>
-        </a>
-        <span class="swp-meta">{app.platform} • {app.type} • 2025—NOW</span>
-        <button class="swp-theme" type="button" onclick="window.toggleTheme()" aria-label="Toggle theme" title="Light / Dark"><span id="theme-toggle-icon">☀</span></button>
-      </div>
-    </nav>
+    <SiteHeader />
 
     <!-- HERO -->
     <header class="swp-hero">

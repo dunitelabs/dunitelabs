@@ -1,6 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
 import { apps } from "../data/apps.ts";
+import { socials } from "../data/socials.ts";
 import { site } from "../site";
 
 const jsonld = [
@@ -31,15 +33,7 @@ const jsonld = [
   },
 ];
 
-const socials = [
-  { key: "github", label: "GitHub" },
-  { key: "x", label: "X" },
-  { key: "linkedin", label: "LinkedIn" },
-  { key: "youtube", label: "YouTube" },
-  { key: "instagram", label: "Instagram" },
-] as const;
-
-const bandWords = ["We build useful things", "Offline-first", "No ads, no tracking", "Guava Music", "Speedmaths Pro", "Gable", "Tooldom", "Handpicked", "Built in India"];
+const bandWords = ["We build useful things", "Offline-first", "No ads, no tracking", "Guava Music", "Speedmaths Pro", "Gable", "Tooldom", "Built in India"];
 ---
 
 <Layout
@@ -59,31 +53,7 @@ const bandWords = ["We build useful things", "Offline-first", "No ads, no tracki
 >
   <div class="swiss">
     <!-- NAV -->
-    <header class="sw-nav">
-      <div class="sw-wrap sw-nav-in">
-        <a class="sw-brand" href="/">
-          <span class="sw-logo"><img src="/dunitelabs_logo.svg" alt="" width="20" height="20" /></span>
-          <span class="sw-wordmark">Dunite Labs<i class="sw-dot"></i></span>
-        </a>
-        <nav class="sw-links">
-          {apps.map((a) => (
-            <a href={`#${a.slug}`}>{a.name}</a>
-          ))}
-          <a href="#all">All work</a>
-          <a href="/about/">About</a>
-        </nav>
-        <a class="sw-cta" href={`#${apps[0].slug}`}>Get the apps</a>
-        <button
-          class="sw-theme"
-          type="button"
-          onclick="window.toggleTheme()"
-          aria-label="Toggle theme"
-          title="Light / Dark"
-        >
-          <span id="theme-toggle-icon">☀</span>
-        </button>
-      </div>
-    </header>
+    <SiteHeader />
 
     <!-- KINETIC BAND -->
     <div class="sw-band" aria-hidden="true">
@@ -152,6 +122,7 @@ const bandWords = ["We build useful things", "Offline-first", "No ads, no tracki
     </nav>
 
     <!-- PRODUCTS -->
+    <span id="work" class="sw-anchor" aria-hidden="true"></span>
     {apps.map((a, i) => {
       const store = a.links.find((l) => l.kind === "playstore" || l.kind === "windows");
       const detailHref = a.href ?? `/app/${a.slug}/`;
@@ -228,7 +199,11 @@ const bandWords = ["We build useful things", "Offline-first", "No ads, no tracki
           </div>
           <div class="sw-foot-social">
             {socials.map((s) => (
-              <a href={site.social[s.key]} target="_blank" rel="noopener">{s.label}</a>
+              <a href={site.social[s.key]} target="_blank" rel="noopener" aria-label={s.label}>
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+                  <path d={s.icon} />
+                </svg>
+              </a>
             ))}
           </div>
         </div>
@@ -241,7 +216,7 @@ const bandWords = ["We build useful things", "Offline-first", "No ads, no tracki
           {apps.map((a) => (
             <a href={a.href ?? `/app/${a.slug}/`} {...(a.external ? { target: "_blank", rel: "noopener" } : {})}>{a.name}</a>
           ))}
-          <a href="/app/guava-music/privacy/">Privacy</a>
+          <a href="/privacy/">Privacy</a>
         </nav>
         <div class="sw-foot-bot">
           <span>© {new Date().getFullYear()} Dunite Labs. Built with care in India.</span>
@@ -276,27 +251,9 @@ const bandWords = ["We build useful things", "Offline-first", "No ads, no tracki
   .sw-eyebrow i { width: 9px; height: 9px; background: var(--red); flex: none; }
 
   /* ---- NAV ---- */
-  .sw-nav { position: sticky; top: 0; z-index: 60; background: var(--bg); border-bottom: 1px solid var(--ink); }
-  .sw-nav-in { display: flex; align-items: center; gap: 22px; height: var(--nav-h); }
-  .sw-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; text-transform: uppercase; font-size: 15px; letter-spacing: -0.01em; }
+  /* The navbar is rendered by <SiteHeader />; only the brand tile is shared with the footer. */
   .sw-logo { width: 30px; height: 30px; flex: none; border: 1px solid var(--ink); border-radius: 7px; background: #0b0c0e; display: grid; place-items: center; }
   .sw-logo img { width: 20px; height: 20px; display: block; }
-  .sw-dot { display: inline-block; width: 6px; height: 6px; background: var(--red); margin-left: 4px; vertical-align: 2px; }
-  .sw-links { display: flex; gap: 20px; font-size: 13.5px; font-weight: 500; }
-  .sw-links a { position: relative; }
-  .sw-links a::after { content: ""; position: absolute; left: 0; bottom: -3px; height: 2px; width: 0; background: var(--red); transition: width 0.25s; }
-  .sw-links a:hover::after { width: 100%; }
-  .sw-cta {
-    margin-left: auto; background: var(--ink); color: var(--bg); border: 1px solid var(--ink);
-    padding: 10px 18px; font-weight: 800; text-transform: uppercase; font-size: 12px; letter-spacing: 0.06em; transition: 0.2s;
-  }
-  .sw-cta:hover { background: var(--red); border-color: var(--red); color: #fff; }
-  .sw-theme {
-    width: 38px; height: 38px; flex: none; border: 1px solid var(--ink); background: none; color: var(--ink);
-    display: grid; place-items: center; font-size: 15px; cursor: pointer; transition: 0.2s;
-  }
-  .sw-theme:hover { background: var(--ink); color: var(--bg); }
-  @media (max-width: 900px) { .sw-links, .sw-cta { display: none; } .sw-theme { margin-left: auto; } }
 
   /* ---- KINETIC BAND ---- */
   .sw-band { border-bottom: 1px solid var(--ink); background: var(--ink); color: var(--bg); overflow: hidden; white-space: nowrap; }
@@ -357,6 +314,7 @@ const bandWords = ["We build useful things", "Offline-first", "No ads, no tracki
   .sw-chapter a.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
   /* ---- PRODUCT ---- */
+  .sw-anchor { display: block; height: 0; scroll-margin-top: calc(var(--nav-h) + 54px + 12px); }
   .sw-product { padding: 68px 0; border-bottom: 1px solid var(--ink); }
   .sw-product, .sw-close { scroll-margin-top: calc(var(--nav-h) + 54px + 12px); }
   .sw-product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
@@ -364,8 +322,9 @@ const bandWords = ["We build useful things", "Offline-first", "No ads, no tracki
   .sw-product.alt .sw-plate { order: 1; }
   @media (max-width: 900px) {
     .sw-product-grid { grid-template-columns: 1fr; gap: 32px; }
-    .sw-product.alt .sw-copy { order: 1; }
-    .sw-product.alt .sw-plate { order: 2; }
+    /* Image first, then the description — on phones and tablets. */
+    .sw-product .sw-plate { order: 1; }
+    .sw-product .sw-copy { order: 2; }
   }
   .sw-copy { min-width: 0; }
   .sw-pname { font-weight: 900; font-size: clamp(32px, 5vw, 62px); text-transform: uppercase; letter-spacing: -0.045em; line-height: 0.86; margin: 0; }
@@ -405,8 +364,10 @@ const bandWords = ["We build useful things", "Offline-first", "No ads, no tracki
   .sw-foot-brand .sw-logo img { width: 26px; height: 26px; }
   .sw-foot-brand b { display: block; font-weight: 800; text-transform: uppercase; font-size: 15px; letter-spacing: -0.01em; }
   .sw-foot-brand span { display: block; font-family: "JetBrains Mono", monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-top: 4px; }
-  .sw-foot-social { display: flex; gap: 16px; flex-wrap: wrap; font-family: "JetBrains Mono", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
-  .sw-foot-social a:hover { color: var(--ink); }
+  .sw-foot-social { display: flex; gap: 10px; align-items: center; }
+  .sw-foot-social a { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--ink); color: var(--ink); transition: 0.2s; }
+  .sw-foot-social a:hover { background: var(--ink); color: var(--bg); }
+  .sw-foot-social svg { display: block; }
   .sw-foot-about { max-width: 760px; margin: 22px 0 0; font-size: 13.5px; line-height: 1.65; color: var(--muted); }
   .sw-foot-about b { color: var(--ink); }
   .sw-foot-links { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 16px; font-family: "JetBrains Mono", monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.12em; }

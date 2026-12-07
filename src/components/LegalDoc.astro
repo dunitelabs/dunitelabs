@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import SiteHeader from "./SiteHeader.astro";
 import { site } from "../site";
 import type { App } from "../data/apps";
 import type { LegalSection } from "../data/legal";
@@ -42,16 +43,7 @@ const mailto =
 <Layout title={`${title} — ${site.name}`} description={description} path={path} jsonld={jsonld}>
   <div class="swp" style={`--accent:${app.accent}`}>
     <!-- NAV -->
-    <nav class="swp-nav">
-      <div class="swp-nav-in">
-        <a class="swp-brand" href="/">
-          <span class="swp-logo"><img src="/dunitelabs_logo.svg" alt="" width="20" height="20" /></span>
-          Dunite Labs<i class="d"></i>
-        </a>
-        <span class="swp-meta">Legal • {kindLabel}</span>
-        <button class="swp-theme" type="button" onclick="window.toggleTheme()" aria-label="Toggle theme" title="Light / Dark"><span id="theme-toggle-icon">☀</span></button>
-      </div>
-    </nav>
+    <SiteHeader />
 
     <div class="swp-wrap swp-doc">
       <aside class="swp-doc-side">

@@ -1,6 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
 import { apps } from "../data/apps.ts";
+import { socials } from "../data/socials.ts";
 import { site } from "../site";
 import "../styles/swiss-inner.css";
 
@@ -52,16 +54,7 @@ const rules = [
 >
   <div class="swp">
     <!-- NAV -->
-    <nav class="swp-nav">
-      <div class="swp-nav-in">
-        <a class="swp-brand" href="/">
-          <span class="swp-logo"><img src="/dunitelabs_logo.svg" alt="" width="20" height="20" /></span>
-          Dunite Labs<i class="d"></i>
-        </a>
-        <span class="swp-meta">About • Est. 2025 • India</span>
-        <button class="swp-theme" type="button" onclick="window.toggleTheme()" aria-label="Toggle theme" title="Light / Dark"><span id="theme-toggle-icon">☀</span></button>
-      </div>
-    </nav>
+    <SiteHeader />
 
     <main class="swp-wrap swp-about">
       <header class="swp-about-hero">
@@ -125,6 +118,14 @@ const rules = [
     <footer class="swp-foot">
       <div class="swp-wrap swp-foot-in">
         <a href="/">← Back to dunitelabs.com</a>
+        <a href="/privacy/">Privacy</a>
+        <div class="swp-social">
+          {socials.map((s) => (
+            <a href={site.social[s.key]} target="_blank" rel="noopener" aria-label={s.label}>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d={s.icon} /></svg>
+            </a>
+          ))}
+        </div>
         <span>© {new Date().getFullYear()} Dunite Labs</span>
       </div>
     </footer>
