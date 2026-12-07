@@ -70,7 +70,7 @@ export const apps: App[] = [
       { label: "Windows", href: "https://play.google.com/store/apps/details?id=com.guava.music", kind: "windows" },
     ],
     stats: [
-      { label: "Status", value: "Closed Testing" },
+      { label: "Status", value: "Public Testing" },
       { label: "Size", value: "~12 MB" },
       { label: "Mode", value: "Offline" },
     ],
