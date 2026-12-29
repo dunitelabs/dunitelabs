@@ -1,6 +1,7 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
 import SiteHeader from "../../../components/SiteHeader.astro";
+import SiteAddress from "../../../components/SiteAddress.astro";
 import { apps } from "../../../data/apps.ts";
 import { site } from "../../../site";
 import "../../../styles/swiss-inner.css";
@@ -115,9 +116,12 @@ const jsonld = [
     </div>
 
     <footer class="swp-foot">
-      <div class="swp-wrap swp-foot-in">
-        <a href={`/app/${app.slug}/`}>← Back to {app.name}</a>
-        <span>© {new Date().getFullYear()} Dunite Labs</span>
+      <div class="swp-wrap">
+        <div class="swp-foot-in">
+          <a href={`/app/${app.slug}/`}>← Back to {app.name}</a>
+          <span>© {new Date().getFullYear()} Dunite Labs</span>
+        </div>
+        <div class="swp-foot-address"><SiteAddress /></div>
       </div>
     </footer>
   </div>

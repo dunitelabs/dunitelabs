@@ -57,6 +57,7 @@ html[data-theme="dark"] .swp { --red: #ff3b22; }
 .swp-foot { border-top: 1px solid var(--ink); padding: 26px 0 46px; }
 .swp-foot-in { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-family: "JetBrains Mono", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
 .swp-foot-in a:hover { color: var(--ink); }
+.swp-foot-address { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--hair); }
 .swp-social { display: flex; gap: 10px; align-items: center; }
 .swp-social a { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--ink); color: var(--ink); transition: 0.2s; }
 .swp-social a:hover { background: var(--ink); color: var(--bg); }

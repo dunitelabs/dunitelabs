@@ -6,7 +6,9 @@
 
 - Website: https://dunitelabs.com
 - About: https://dunitelabs.com/about/
+- Address: Dunite Labs, Dau Nagar, Hansari, Jhansi, Uttar Pradesh 284135, India
 - Contact: hello@dunitelabs.com
+- Official: dunitelabs@gmail.com
 - Support: support@dunitelabs.com
 - Privacy: privacy@dunitelabs.com
 - GitHub: https://github.com/dunitelabs

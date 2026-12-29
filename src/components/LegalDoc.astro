@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import SiteHeader from "./SiteHeader.astro";
+import SiteAddress from "./SiteAddress.astro";
 import { site } from "../site";
 import type { App } from "../data/apps";
 import type { LegalSection } from "../data/legal";
@@ -76,9 +77,12 @@ const mailto =
     </div>
 
     <footer class="swp-foot">
-      <div class="swp-wrap swp-foot-in">
-        <a href={`/app/${app.slug}/`}>← Back to {app.name}</a>
-        <span>© {new Date().getFullYear()} Dunite Labs</span>
+      <div class="swp-wrap">
+        <div class="swp-foot-in">
+          <a href={`/app/${app.slug}/`}>← Back to {app.name}</a>
+          <span>© {new Date().getFullYear()} Dunite Labs</span>
+        </div>
+        <div class="swp-foot-address"><SiteAddress /></div>
       </div>
     </footer>
   </div>

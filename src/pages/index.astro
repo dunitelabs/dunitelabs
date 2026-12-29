@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import SiteAddress from "../components/SiteAddress.astro";
 import { apps } from "../data/apps.ts";
 import { socials } from "../data/socials.ts";
 import { site } from "../site";
@@ -211,6 +212,9 @@ const bandWords = ["We build useful things", "Offline-first", "No ads, no tracki
           <b>Dunite Labs</b> is an independent app studio from India. We build offline-first Android apps —
           Guava Music, a local-first music player, and Speedmaths Pro, a daily ranked mental-maths trainer.
         </p>
+        <div class="sw-foot-address">
+          <SiteAddress />
+        </div>
         <nav class="sw-foot-links" aria-label="Site">
           <a href="/about/">About</a>
           {apps.map((a) => (
@@ -370,6 +374,7 @@ const bandWords = ["We build useful things", "Offline-first", "No ads, no tracki
   .sw-foot-social svg { display: block; }
   .sw-foot-about { max-width: 760px; margin: 22px 0 0; font-size: 13.5px; line-height: 1.65; color: var(--muted); }
   .sw-foot-about b { color: var(--ink); }
+  .sw-foot-address { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--hair); }
   .sw-foot-links { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 16px; font-family: "JetBrains Mono", monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.12em; }
   .sw-foot-links a { color: var(--muted); border-bottom: 1px solid transparent; padding-bottom: 2px; }
   .sw-foot-links a:hover { color: var(--ink); border-color: var(--ink); }

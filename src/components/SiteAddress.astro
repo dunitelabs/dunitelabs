@@ -1,0 +1,42 @@
+---
+import { site } from "../site";
+
+/**
+ * Business name, registered address and contact emails — rendered in every
+ * footer so the company details match the DUNS / Google listing everywhere.
+ * Carries its own styles so it works on the home (.swiss) and inner (.swp)
+ * pages without depending on either page's stylesheet.
+ */
+---
+
+<address class="sa">
+  <b>Dunite Labs</b>
+  <span>{site.addressLine}</span>
+  <span>Contact: <a href={`mailto:${site.email}`}>{site.email}</a> | Official: <a href={`mailto:${site.officialEmail}`}>{site.officialEmail}</a></span>
+</address>
+
+<style>
+  .sa {
+    margin: 0;
+    font-style: normal;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    line-height: 1.85;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .sa b {
+    display: block;
+    font-family: "Archivo", system-ui, sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 12.5px;
+    line-height: 1.4;
+    margin-bottom: 2px;
+    color: var(--ink);
+  }
+  .sa span { display: block; }
+  .sa a { color: var(--muted); }
+  .sa a:hover { color: var(--ink); }
+</style>

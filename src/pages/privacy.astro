@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import SiteAddress from "../components/SiteAddress.astro";
 import { socials } from "../data/socials.ts";
 import { site } from "../site";
 import "../styles/swiss-inner.css";
@@ -165,16 +166,19 @@ const sections: { heading: string; html: string; contact?: boolean }[] = [
     </div>
 
     <footer class="swp-foot">
-      <div class="swp-wrap swp-foot-in">
-        <a href="/">← Back to dunitelabs.com</a>
-        <div class="swp-social">
-          {socials.map((s) => (
-            <a href={site.social[s.key]} target="_blank" rel="noopener" aria-label={s.label}>
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d={s.icon} /></svg>
-            </a>
-          ))}
+      <div class="swp-wrap">
+        <div class="swp-foot-in">
+          <a href="/">← Back to dunitelabs.com</a>
+          <div class="swp-social">
+            {socials.map((s) => (
+              <a href={site.social[s.key]} target="_blank" rel="noopener" aria-label={s.label}>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d={s.icon} /></svg>
+              </a>
+            ))}
+          </div>
+          <span>© {new Date().getFullYear()} Dunite Labs</span>
         </div>
-        <span>© {new Date().getFullYear()} Dunite Labs</span>
+        <div class="swp-foot-address"><SiteAddress /></div>
       </div>
     </footer>
   </div>

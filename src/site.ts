@@ -7,8 +7,21 @@ export const site = {
   tagline: "We build useful things.",
   description:
     "Dunite Labs is an independent app studio from India. We build Guava Music and Speedmaths Pro — offline-first, ad-free apps and tools that solve real problems.",
+  /** Registered business address — keep exactly in sync with the DUNS / Google listing. */
+  address: {
+    street: "Dau Nagar, Hansari",
+    city: "Jhansi",
+    region: "Uttar Pradesh",
+    postalCode: "284135",
+    country: "India",
+    countryCode: "IN",
+  },
+  /** One-line address shown in every footer. */
+  addressLine: "Dau Nagar, Hansari, Jhansi, Uttar Pradesh 284135, India",
   /** Public front door — website, press, partnerships, general enquiries. */
   email: "hello@dunitelabs.com",
+  /** Secondary official mailbox. */
+  officialEmail: "dunitelabs@gmail.com",
   /** Product support for every app and tool. */
   supportEmail: "support@dunitelabs.com",
   /** Privacy, legal and data-deletion requests. */

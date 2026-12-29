@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import SiteAddress from "../components/SiteAddress.astro";
 import { apps } from "../data/apps.ts";
 import { socials } from "../data/socials.ts";
 import { site } from "../site";
@@ -106,6 +107,10 @@ const rules = [
           App help or bug reports:{" "}
           <a href="mailto:support@dunitelabs.com">support@dunitelabs.com</a>
         </p>
+        <p class="swp-contact">
+          {site.legalName}<br />
+          {site.addressLine}
+        </p>
         <p class="swp-contact small">
           Find us on{" "}
           <a href={site.social.github} rel="noopener" target="_blank">GitHub</a>,{" "}
@@ -116,17 +121,20 @@ const rules = [
     </main>
 
     <footer class="swp-foot">
-      <div class="swp-wrap swp-foot-in">
-        <a href="/">← Back to dunitelabs.com</a>
-        <a href="/privacy/">Privacy</a>
-        <div class="swp-social">
-          {socials.map((s) => (
-            <a href={site.social[s.key]} target="_blank" rel="noopener" aria-label={s.label}>
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d={s.icon} /></svg>
-            </a>
-          ))}
+      <div class="swp-wrap">
+        <div class="swp-foot-in">
+          <a href="/">← Back to dunitelabs.com</a>
+          <a href="/privacy/">Privacy</a>
+          <div class="swp-social">
+            {socials.map((s) => (
+              <a href={site.social[s.key]} target="_blank" rel="noopener" aria-label={s.label}>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d={s.icon} /></svg>
+              </a>
+            ))}
+          </div>
+          <span>© {new Date().getFullYear()} Dunite Labs</span>
         </div>
-        <span>© {new Date().getFullYear()} Dunite Labs</span>
+        <div class="swp-foot-address"><SiteAddress /></div>
       </div>
     </footer>
   </div>
